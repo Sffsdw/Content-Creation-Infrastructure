@@ -9,9 +9,13 @@
 ffmpeg -i in.mp4 -vn -ac 1 -ar 16000 audio.wav
 ```
 
-2. تفريغ بتوقيت كل كلمة (faster-whisper) — الكود في `../Audio/README.md`، مع `word_timestamps=True`.
+2. تفريغ بتوقيت كل كلمة (faster-whisper) بالسكربت الجاهز:
+```bash
+python Audio/make_srt.py audio.wav subs.srt medium
+```
+النتيجة SRT بصيغة `HH:MM:SS,mmm`، والموديل ممكن يتغيّر من `medium` لـ `small` لو الجهاز ضعيف.
 
-3. بناء SRT من المقاطع، ثم مراجعة بشرية للأسماء والمصطلحات.
+3. مراجعة بشرية للـ SRT: الأسماء والمصطلحات والأرقام، وتقسيم السطور الطويلة.
 
 4. ترجمة (لو مطلوبة) بـ pyVideoTrans، مع الحفاظ على توقيت المصدر.
 
