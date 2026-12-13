@@ -60,6 +60,12 @@ https://github.com/SYSTRAN/faster-whisper
 نفس التفريغ بسرعة أعلى وذاكرة أقل، ومع **توقيت لكل كلمة**.
 **استخدامنا:** الأساس في خط الترجمة، لأن التوقيت لكل كلمة هو اللي يخلي الترجمة تطلع مظبوطة.
 
+سكربت جاهز في المستودع بيبني ملف SRT صحيح من غير كود في الطرفية:
+
+```bash
+python Audio/make_srt.py audio.wav subs.srt medium
+```
+
 ```python
 from faster_whisper import WhisperModel
 model = WhisperModel("medium", device="cpu", compute_type="int8")
